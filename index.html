@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiveTape</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span>Live<span class="tape">Tape</span></span>
+        <button id="info" class="info" type="button" aria-label="Information">i</button>
+        <div id="infoPop" class="info-pop" hidden role="dialog">- Copy paste your free helius api key from helius.dev for the code to work
+- The "All" field is for buys and sells
+- You can add more columns with the button from below
+
+Who needs this? Traders who want to monitor the devs, cabals or simply outflows and inflows.
+
+P.S: the charts above 1s are pulled from gecko.</div>
+      </div>
+      <label class="field">
+        <span>Helius key</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Your key here" />
+      </label>
+      <label class="field grow">
+        <span>Coin</span>
+        <input id="ca" type="text" autocomplete="off" spellcheck="false" placeholder="The address ending in pump" />
+      </label>
+      <button id="watch" type="button">Watch</button>
+      <button id="stop" type="button" class="ghost">Stop</button>
+    </header>
+    <p id="status" class="status"></p>
+    <section class="chart-wrap">
+      <div class="chart-head">
+        <h1 id="coinName">Market cap</h1>
+        <div id="frames" class="frames"></div>
+        <strong id="mcNow">—</strong>
+      </div>
+      <p id="chartNote" class="chart-note"></p>
+      <div id="chart"></div>
+    </section>
+    <section id="boards" class="boards"></section>
+    <button id="addColumn" class="add-column" type="button"><span>+</span> add more columns</button>
+    <p class="site-ca"><a id="coinLink" target="_blank" rel="noopener">CA: <span id="coinAddress">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxpump</span></a></p>
+    <div id="toast" class="toast" hidden>Wallet copied to clipboard</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
